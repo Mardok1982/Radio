@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Radio FM</string>
+    <string name="tab_favorites">★ Preferiti</string>
+    <string name="tab_italy">Italia</string>
+    <string name="tab_search">Cerca</string>
+    <string name="search_hint">Nome della radio, città o genere…</string>
+    <string name="only_italy">Solo Italia</string>
+    <string name="search">Cerca</string>
+    <string name="empty_favorites">Nessun preferito.\nTocca la ★ accanto a una radio per salvarla qui.</string>
+    <string name="empty_search">Scrivi il nome di una radio e premi Cerca.</string>
+    <string name="no_results">Nessuna radio trovata.</string>
+    <string name="network_error">Impossibile caricare le radio. Controlla la connessione e riprova.</string>
+    <string name="retry">Riprova</string>
+    <string name="nothing_playing">Scegli una radio da ascoltare</string>
+    <string name="status_loading">Sintonizzazione…</string>
+    <string name="status_live">In onda</string>
+    <string name="status_paused">In pausa</string>
+    <string name="station_error">Questa radio non risponde, provane un\'altra.</string>
+    <string name="play_pause">Play / pausa</string>
+    <string name="favorite">Preferito</string>
+</resources>
