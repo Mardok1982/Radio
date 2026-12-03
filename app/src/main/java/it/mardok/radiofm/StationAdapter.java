@@ -16,6 +16,8 @@ public class StationAdapter extends BaseAdapter {
 
     public interface Listener {
         void onStarClicked(Station s);
+
+        void onStationClicked(Station s);
     }
 
     private final Favorites favorites;
@@ -74,7 +76,15 @@ public class StationAdapter extends BaseAdapter {
         h.info.setText(sub.isEmpty() ? "Radio" : sub);
         h.star.setImageResource(favorites.contains(s) ? R.drawable.ic_star : R.drawable.ic_star_border);
         h.star.setOnClickListener(x -> listener.onStarClicked(s));
-        v.setBackgroundResource(s.id.equals(playingId) ? R.drawable.bg_item_playing : 0);
+        // Tocco su tutta la riga = ascolta la radio.
+        v.setOnClickListener(x -> listener.onStationClicked(s));
+        if (s.id.equals(playingId)) {
+            v.setBackgroundResource(R.drawable.bg_item_playing);
+        } else {
+            android.util.TypedValue tv = new android.util.TypedValue();
+            parent.getContext().getTheme().resolveAttribute(android.R.attr.selectableItemBackground, tv, true);
+            v.setBackgroundResource(tv.resourceId);
+        }
         ImageLoader.load(s.favicon, h.logo);
         return v;
     }

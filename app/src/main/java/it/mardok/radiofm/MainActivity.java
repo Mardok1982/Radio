@@ -224,6 +224,11 @@ public class MainActivity extends Activity implements StationAdapter.Listener {
     }
 
     @Override
+    public void onStationClicked(Station s) {
+        play(s);
+    }
+
+    @Override
     public void onStarClicked(Station s) {
         boolean added = favorites.toggle(s);
         Toast.makeText(this, added ? "Aggiunta ai preferiti" : "Tolta dai preferiti",
@@ -308,7 +313,12 @@ public class MainActivity extends Activity implements StationAdapter.Listener {
 
     private void togglePlay() {
         if (current == null) {
-            Toast.makeText(this, R.string.nothing_playing, Toast.LENGTH_SHORT).show();
+            // Nessuna radio scelta: parto con la prima della lista.
+            if (adapter.getCount() > 0) {
+                play(adapter.getItem(0));
+            } else {
+                Toast.makeText(this, R.string.nothing_playing, Toast.LENGTH_SHORT).show();
+            }
             return;
         }
         if (controller == null) {
